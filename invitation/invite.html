@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Yatra;src:url(fonts/YatraOne.ttf)}
+@font-face{font-family:Tiro;src:url(fonts/TiroDevanagariHindi.ttf)}
+@font-face{font-family:Rozha;src:url(fonts/RozhaOne.ttf)}
+html,body{margin:0;padding:0;background:#000}
+#stage{position:relative;width:720px;height:1280px;overflow:hidden;font-family:Tiro,serif}
+svg{position:absolute;left:0;top:0}
+.card{position:absolute;left:60px;top:195px;width:600px;height:720px;border-radius:18px;
+  background:rgba(255,248,232,.93);box-shadow:0 20px 60px rgba(40,10,0,.45)}
+.grp{position:absolute;left:0;top:0;width:600px;height:720px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;color:#7a1212}
+.t-top{position:absolute;top:70px;width:720px;text-align:center;font-family:Yatra;font-size:40px;
+  color:#fff6d8;text-shadow:0 2px 10px rgba(120,20,0,.8)}
+.big{font-family:Yatra;font-size:96px;color:#a3161a;line-height:1.1}
+.sub{font-size:34px;color:#1f4d3a;margin-top:10px}
+.name{font-family:Rozha;font-size:84px;color:#a3161a;line-height:1.05}
+.sang{font-family:Yatra;font-size:40px;color:#c98a0b;margin:6px 0}
+.small{font-size:30px;color:#3b2a1a;line-height:1.5}
+.label{font-family:Yatra;font-size:34px;color:#1f4d3a;margin-top:18px}
+.val{font-size:36px;color:#7a1212;line-height:1.35}
+.foot{position:absolute;bottom:90px;width:720px;text-align:center;font-family:Yatra;font-size:34px;color:#fff6d8;
+  text-shadow:0 2px 10px rgba(0,30,20,.9)}
+</style></head>
+<body><div id="stage">
+<svg id="bg" width="720" height="1280" viewBox="0 0 720 1280">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop id="s1" offset="0" stop-color="#1d2b5a"/>
+      <stop id="s2" offset=".55" stop-color="#c8553d"/>
+      <stop id="s3" offset="1" stop-color="#f6c35b"/>
+    </linearGradient>
+    <radialGradient id="sunG"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffd166"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#dfe8f2"/><stop offset="1" stop-color="#7d93b5"/></linearGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#sky)"/>
+  <circle id="sun" cx="360" cy="760" r="160" fill="url(#sunG)"/>
+  <!-- far snow peaks -->
+  <path id="far" fill="url(#snow)" d="M0 820 L70 720 L120 760 L210 610 L270 690 L330 640 L400 540 L470 650 L520 610 L600 700 L660 650 L720 720 L720 1280 L0 1280Z"/>
+  <path fill="#6b84a8" opacity=".55" d="M210 610 L240 700 L200 760 L170 700Z M400 540 L430 640 L380 720 L360 650Z"/>
+  <!-- mid hills -->
+  <path id="mid" fill="#2f5d50" d="M0 900 Q90 820 180 870 T360 860 T540 840 T720 880 L720 1280 L0 1280Z"/>
+  <!-- terraced fields -->
+  <g id="terr" fill="none" stroke="#86a95a" stroke-width="3" opacity=".7">
+    <path d="M40 980 Q200 950 360 975"/><path d="M60 1010 Q220 985 380 1005"/><path d="M420 960 Q560 935 700 955"/><path d="M400 995 Q560 970 710 990"/>
+  </g>
+  <!-- pahadi house -->
+  <g id="house" transform="translate(520 925)">
+    <rect x="0" y="30" width="110" height="70" fill="#d9c2a0" stroke="#5a3a22" stroke-width="3"/>
+    <path d="M-12 34 L55 -8 L122 34Z" fill="#6f7c86" stroke="#3b444b" stroke-width="3"/>
+    <rect x="45" y="58" width="22" height="42" fill="#7a3b1c"/>
+    <rect x="12" y="50" width="20" height="18" fill="#7a3b1c"/><rect x="80" y="50" width="20" height="18" fill="#7a3b1c"/>
+    <path d="M0 100 L110 100" stroke="#a3161a" stroke-width="4"/>
+  </g>
+  <!-- near hill -->
+  <path id="near" fill="#173d33" d="M0 1040 Q160 980 330 1030 T720 1010 L720 1280 L0 1280Z"/>
+  <g id="trees" fill="#0e2a22"></g>
+  <g id="flowers"></g>
+</svg>
+<div class="t-top" id="ganesh">॥ श्री गणेशाय नमः ॥</div>
+<div class="card" id="card">
+  <svg width="600" height="720" id="aipan"></svg>
+  <div class="grp" id="g1"><div class="sub" style="font-family:Yatra;color:#c98a0b">ब्यो कु न्यूतो</div><div class="big">शुभ विवाह</div><div class="small" style="margin-top:18px">पहाड़ों की गोद में, अपनों के संग<br>आप सपरिवार सादर आमंत्रित हैं</div></div>
+  <div class="grp" id="g2"><div class="small">चि.</div><div class="name">रोहित</div><div class="sang">संग</div><div class="small">सौ.का.</div><div class="name">अंजलि</div></div>
+  <div class="grp" id="g3"><div class="label">शुभ तिथि</div><div class="val">शनिवार, 13 फ़रवरी 2027</div><div class="label">लग्न</div><div class="val">सायं 7:00 बजे</div><div class="label">स्थान</div><div class="val">ग्राम सौड़, टिहरी गढ़वाल<br>उत्तराखंड</div></div>
+  <div class="grp" id="g4"><div class="big" style="font-size:64px">पधारिया जरूर!</div><div class="small" style="margin-top:20px">आपकी उपस्थिति ही<br>हमारा आशीर्वाद है</div><div class="label" style="margin-top:34px">निवेदक</div><div class="val">नेगी एवं रावत परिवार</div></div>
+</div>
+<div class="foot" id="foot">🏔️ देवभूमि उत्तराखंड 🏔️</div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+let seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+// deodar trees
+const trees=document.getElementById('trees');
+for(let i=0;i<16;i++){const x=i*48+rnd()*20-10,h=90+rnd()*80,y=1060+rnd()*60;
+  const g=el('g',{transform:`translate(${x} ${y})`},trees);
+  for(let k=0;k<4;k++){const w=(4-k)*12+6,yy=-k*h/4.5;el('path',{d:`M${-w} ${yy} L0 ${yy-h/2.6} L${w} ${yy}Z`},g)}
+  el('rect',{x:-3,y:0,width:6,height:20},g)}
+// buransh flowers (rhododendron)
+const fl=document.getElementById('flowers'),F=[];
+for(let i=0;i<34;i++){const g=el('g',{},fl);const s=.6+rnd()*.8,col=rnd()<.75?'#c1121f':'#e85d75';
+  for(let p=0;p<5;p++)el('ellipse',{cx:0,cy:-9,rx:6,ry:10,fill:col,transform:`rotate(${p*72})`},g);
+  el('circle',{r:4,fill:'#ffd166'},g);
+  F.push({g,x:rnd()*720,s,sp:60+rnd()*70,ph:rnd()*6.28,d:rnd()*3,r:rnd()*360})}
+// aipan border
+const A=document.getElementById('aipan');
+el('rect',{x:6,y:6,width:588,height:708,rx:14,fill:'none',stroke:'#a3161a','stroke-width':16},A);
+const lines=[];
+lines.push(el('rect',{x:26,y:26,width:548,height:668,rx:8,fill:'none',stroke:'#fff','stroke-width':3,'stroke-dasharray':'2 9','stroke-linecap':'round'},A));
+const inner=el('rect',{x:36,y:36,width:528,height:648,rx:6,fill:'none',stroke:'#a3161a','stroke-width':3},A);
+const per=2*(528+648);inner.setAttribute('stroke-dasharray',per);
+// white dots on red band
+const dots=el('g',{fill:'#fff'},A);
+for(let x=24;x<=576;x+=22){el('circle',{cx:x,cy:6,r:2.6},dots);el('circle',{cx:x,cy:714,r:2.6},dots)}
+for(let y=28;y<=692;y+=22){el('circle',{cx:6,cy:y,r:2.6},dots);el('circle',{cx:594,cy:y,r:2.6},dots)}
+// corner aipan motifs
+const corners=[];
+[[52,52],[548,52],[52,668],[548,668]].forEach(([cx,cy])=>{const g=el('g',{transform:`translate(${cx} ${cy})`},A);
+  el('circle',{r:30,fill:'#a3161a'},g);
+  for(let p=0;p<8;p++)el('ellipse',{cx:0,cy:-17,rx:4.5,ry:9,fill:'#fff',transform:`rotate(${p*45})`},g);
+  el('circle',{r:6,fill:'#fff'},g);el('circle',{r:2.5,fill:'#a3161a'},g);
+  for(let p=0;p<16;p++)el('circle',{cx:0,cy:-26,r:1.6,fill:'#fff',transform:`rotate(${p*22.5})`},g);
+  corners.push(g)});
+// top centre swastik-free lotus motif
+const lot=el('g',{transform:'translate(300 36)'},A);
+for(let p=-3;p<=3;p++)el('ellipse',{cx:0,cy:-14,rx:6,ry:16,fill:'#a3161a',stroke:'#fff','stroke-width':2,transform:`rotate(${p*22})`},lot);
+
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=v=>{v=cl(v);return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2};
+const win=(t,a,b,f=.6)=>cl(Math.min((t-a)/f,(b-t)/f)); // fade in/out window
+const lerp=(a,b,v)=>a+(b-a)*v;
+function mix(c1,c2,v){const p=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));const a=p(c1),b=p(c2);
+  return '#'+a.map((x,i)=>Math.round(lerp(x,b[i],v)).toString(16).padStart(2,'0')).join('')}
+window.T=18;
+window.setT=function(t){
+  const dawn=ease(t/5);
+  $('s1').setAttribute('stop-color',mix('#141b3d','#3b6fb6',dawn));
+  $('s2').setAttribute('stop-color',mix('#7a2e3b','#f08a4b',dawn));
+  $('s3').setAttribute('stop-color',mix('#c8553d','#ffe29a',dawn));
+  $('sun').setAttribute('cy',lerp(820,560,ease(t/6)));
+  $('far').setAttribute('transform',`translate(0 ${lerp(40,0,ease(t/3))})`);
+  $('mid').setAttribute('transform',`translate(0 ${lerp(80,0,ease(t/3))})`);
+  $('near').setAttribute('transform',`translate(0 ${lerp(140,0,ease(t/3))})`);
+  $('trees').setAttribute('transform',`translate(0 ${lerp(160,0,ease((t-.3)/3))})`);
+  $('house').style.opacity=ease((t-1.2)/1);
+  $('ganesh').style.opacity=ease((t-.8)/1);
+  $('ganesh').style.transform=`translateY(${lerp(-20,0,ease((t-.8)/1))}px)`;
+  const c=ease((t-2.4)/1.1);
+  $('card').style.opacity=c;$('card').style.transform=`translateY(${lerp(120,0,c)}px) scale(${lerp(.92,1,c)})`;
+  inner.setAttribute('stroke-dashoffset',per*(1-ease((t-2.8)/1.8)));
+  lines[0].style.opacity=ease((t-3.2)/.8);dots.style.opacity=ease((t-3)/.8);
+  corners.forEach((g,i)=>{const v=ease((t-3.2-i*.15)/.6);g.style.opacity=v;
+    g.firstChild.parentNode.setAttribute('transform',g.getAttribute('transform').replace(/ rotate.*$/,'')+` rotate(${lerp(-90,0,v)+t*8})`)});
+  lot.style.opacity=ease((t-3.6)/.6);
+  const G=[['g1',3.6,7.3],['g2',7.3,11.0],['g3',11.0,14.6],['g4',14.6,99]];
+  G.forEach(([id,a,b])=>{const v=win(t,a,b);const e=$(id);e.style.opacity=v;e.style.transform=`translateY(${(1-v)*24}px) scale(${lerp(.96,1,v)})`});
+  $('foot').style.opacity=ease((t-4)/1);
+  // flowers: fall from 6.8s on, gentle
+  F.forEach(f=>{const tt=t-6.8-f.d;if(tt<0){f.g.style.opacity=0;return}
+    const y=-40+((tt*f.sp)%1360),x=f.x+Math.sin(tt*1.3+f.ph)*30;
+    f.g.style.opacity=1;f.g.setAttribute('transform',`translate(${x} ${y}) rotate(${f.r+tt*60}) scale(${f.s})`)});
+};
+setT(0);
+</script></body></html>
