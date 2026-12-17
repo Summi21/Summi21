@@ -10,7 +10,9 @@
 Kisi image tool mein (Google Gemini / ChatGPT / Meta AI / Ideogram) ye 3 images banaiye, aur har video shot mein inhe **reference image** ki tarah daaliye. Isse har shot mein character ek jaisa dikhega.
 
 Style ke liye har prompt mein ye line jodiye:
-> `stylized 3D animated feature film style, soft global illumination, warm cinematic lighting, expressive big eyes, highly detailed, vertical 9:16`
+> `hyper-detailed cinematic 3D CGI, realistic skin and fur texture, Indian mythological epic, ornate gold jewellery, dramatic golden-hour light, shallow depth of field, film still, vertical 9:16`
+
+**Realistic look ke poore character prompts: `CHARACTER_SHEETS.md`** (upar wali table ki jagah inhe use kijiye).
 
 (Kuch tools "Pixar style" bhi samajhte hain, lekin kuch brand naam par rok dete hain. Upar wali line har jagah chalti hai.)
 
