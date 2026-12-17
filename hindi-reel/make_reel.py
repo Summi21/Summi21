@@ -82,6 +82,8 @@ def main():
     base = os.path.dirname(cfg_path)
     cfg = json.load(open(cfg_path, encoding="utf-8"))
     shots = cfg["shots"]
+    full = cfg.get("layout", "band") == "full"   # full = poora 9:16 frame, koi kaali patti nahi
+    vw, vh = (W, H) if full else (W, BAND_H)
     total = sum(sh["duration"] for sh in shots)
     out = os.path.join(base, cfg.get("output", "hindi_reel.mp4"))
     if demo:
@@ -96,11 +98,11 @@ def main():
     palette = ["0x7a3b1d", "0xd9561f", "0x3b2a20", "0xe07b2a", "0x5a4a8a", "0xc8402a"]
     for i, sh in enumerate(shots):
         p = os.path.join(tmp, f"s{i:02d}.mp4")
-        fit = (f"scale={W}:{BAND_H}:force_original_aspect_ratio=increase,"
-               f"crop={W}:{BAND_H},fps=30,format=yuv420p")
+        fit = (f"scale={vw}:{vh}:force_original_aspect_ratio=increase,"
+               f"crop={vw}:{vh},fps=30,format=yuv420p")
         if demo or not sh.get("file"):
             label = f"{i+1}"
-            src = ["-f", "lavfi", "-i", f"color=c={palette[i % len(palette)]}:s={W}x{BAND_H}:r=30:d={sh['duration']}"]
+            src = ["-f", "lavfi", "-i", f"color=c={palette[i % len(palette)]}:s={vw}x{vh}:r=30:d={sh['duration']}"]
             vf = f"drawtext=fontfile={FONTS}/NotoSansDevanagari-Bold.ttf:text='{label}':fontcolor=white@0.6:fontsize=60:x=(w-tw)/2:y=(h-th)/2,format=yuv420p"
         else:
             src = ["-i", os.path.join(base, sh["file"])]
@@ -120,11 +122,14 @@ def main():
     audio_in = []
     for key in ("voice", "music"):
         a = cfg.get(key)
-        if a and not demo and os.path.exists(os.path.join(base, a)):
+        if a and os.path.exists(os.path.join(base, a)):
             inputs += ["-i", os.path.join(base, a)]
             audio_in.append(key)
-    vf = (f"[0:v]pad={W}:{H}:0:{BAND_Y}:black,"
-          f"ass='{ass}':fontsdir='{FONTS}':shaping=complex[v]")
+    if full and not (cfg.get("top_text") or cfg.get("bottom_text") or cfg.get("subtitles")):
+        vf = "[0:v]null[v]"
+    else:
+        pad = "null" if full else f"pad={W}:{H}:0:{BAND_Y}:black"
+        vf = f"[0:v]{pad},ass='{ass}':fontsdir='{FONTS}':shaping=complex[v]"
     fc = vf
     maps = ["-map", "[v]"]
     if audio_in:
