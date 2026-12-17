@@ -15,8 +15,13 @@ rng = np.random.default_rng(7)
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else HERE
 
-SITA_AT = 22.00
-GAP = 0.30
+GAP = 0.40
+RAM_END = 29.35
+# design timeline (where the music was written) -> real timeline (set from the voice lengths in main)
+_W_OLD = [0, 22.0, 26.6, 26.9, 29.77, 30.0]
+_W_NEW = list(_W_OLD)
+def W(t): return np.interp(t, _W_OLD, _W_NEW)
+def W_inv(t): return np.interp(t, _W_NEW, _W_OLD)
 
 def t_axis(n): return np.arange(n) / SR
 def hz(midi): return 440.0 * 2 ** ((midi - 69) / 12)
@@ -29,7 +34,8 @@ def stereo(x, pan=0.0):
     a = (pan + 1) * np.pi / 4
     return np.stack([x * np.cos(a), x * np.sin(a)], 1)
 
-def place(bus, x, at):
+def place(bus, x, at, warp=True):
+    if warp: at = float(W(at))
     i = int(round(at * SR))
     if i >= len(bus): return
     x = x[: len(bus) - i]
@@ -43,8 +49,10 @@ def lp(x, f, order=2):
 def hp(x, f, order=2):
     return signal.sosfilt(signal.butter(order, f, 'highpass', fs=SR, output='sos'), x, axis=0)
 
-def smooth_env(points, n=N):
+def smooth_env(points, n=N, warp=None):
     """Piecewise-cosine envelope through (time, value) points."""
+    if warp is None: warp = (n == N)
+    if warp: points = [(float(W(a)), v) for a, v in points]
     t = t_axis(n); out = np.full(n, points[0][1], float)
     for (t0, v0), (t1, v1) in zip(points, points[1:]):
         k = (t >= t0) & (t < t1)
@@ -97,7 +105,7 @@ def tanpura():
     T = 3.6; c = 0; start = 0.2
     while start < DUR:
         for f, off, pan in cycle:
-            place(bus, stereo(tanpura_pluck(f, seed=c), pan), start + off); c += 1
+            place(bus, stereo(tanpura_pluck(f, seed=c), pan), start + off, warp=False); c += 1
         start += T
     env = smooth_env([(0, 0), (1.2, 0.9), (20, 1.0), (22, 0.85), (29, 0.8), (30, 0.0)])
     return bus * env[:, None] / np.max(np.abs(bus))
@@ -157,6 +165,9 @@ def bansuri(tail=False):
         phrases = [([('G', 0.3, 0), ('R', 0.25, 0.1), ('S', 1.2, 0.25)], 28.75, 0.5)]
     bus = np.zeros((N, 2))
     for notes, at, amp in phrases:
+        total = sum(d for _, d, _ in notes)
+        k = float(W(at + total) - W(at)) / total
+        notes = [(sw, d * k, gl * min(k, 1.0)) for sw, d, gl in notes]
         y, _ = bansuri_phrase(notes, at, amp)
         place(bus, stereo(y, 0.12), at)
     return bus / np.max(np.abs(bus))
@@ -254,26 +265,26 @@ def percussion():
     f0 = hz(m('D4'))
     beat = 60 / 78
     bols = ['dha', 'ge', 'na', 'tin', 'na', 'ke', 'dhi', 'na']    # keherwa
-    t0 = 12.4; k = 0
+    t0 = float(W(12.4)); t_end = float(W(21.93)) - 1.03; k = 0
     while True:
         at = t0 + k * beat / 2
-        if at > 20.9: break
+        if at > t_end: break
         b = bols[k % 8]
-        g = 0.35 + 0.65 * (at - t0) / (20.9 - t0)
+        g = 0.35 + 0.65 * (at - t0) / (t_end - t0)
         g *= 1.0 if k % 2 == 0 else 0.62
-        if b in ('dha', 'na', 'dhi'): place(bus, stereo(dayan('na' if b != 'dhi' else 'tin', f0) * g, 0.18), at)
-        if b in ('tin',): place(bus, stereo(dayan('tin', f0) * g * 0.8, 0.18), at)
-        if b in ('dha', 'ge', 'dhi'): place(bus, stereo(bayan() * g * 0.9, -0.12), at)
-        if b == 'ke': place(bus, stereo(lp(rng.standard_normal(int(0.08 * SR)), 900) * np.exp(-t_axis(int(0.08 * SR)) / 0.015) * g * 0.6, -0.12), at)
-        if k % 8 in (0, 4): place(bus, stereo(manjira() * g * 0.35, -0.4), at)
+        if b in ('dha', 'na', 'dhi'): place(bus, stereo(dayan('na' if b != 'dhi' else 'tin', f0) * g, 0.18), at, False)
+        if b in ('tin',): place(bus, stereo(dayan('tin', f0) * g * 0.8, 0.18), at, False)
+        if b in ('dha', 'ge', 'dhi'): place(bus, stereo(bayan() * g * 0.9, -0.12), at, False)
+        if b == 'ke': place(bus, stereo(lp(rng.standard_normal(int(0.08 * SR)), 900) * np.exp(-t_axis(int(0.08 * SR)) / 0.015) * g * 0.6, -0.12), at, False)
+        if k % 8 in (0, 4): place(bus, stereo(manjira() * g * 0.35, -0.4), at, False)
         k += 1
     # tihai-like roll into the peak: ti-re-ki-ta ... dha (lands on 21.95)
-    roll_start = 20.95
+    land = float(W(21.93)); roll_start = land - 0.98
     for i in range(8):
         g = 0.5 + 0.5 * i / 7
-        place(bus, stereo(dayan('tin', f0 * (1 + 0.01 * (i % 2))) * g * 0.8, 0.18 - 0.05 * (i % 2)), roll_start + i * 0.115)
-    place(bus, stereo((dayan('na', f0) + 1.3 * bayan()) * 1.1, 0.0), 21.93)
-    place(bus, stereo(manjira() * 0.5, -0.4), 21.93)
+        place(bus, stereo(dayan('tin', f0 * (1 + 0.01 * (i % 2))) * g * 0.8, 0.18 - 0.05 * (i % 2)), roll_start + i * 0.115, False)
+    place(bus, stereo((dayan('na', f0) + 1.3 * bayan()) * 1.1, 0.0), land, False)
+    place(bus, stereo(manjira() * 0.5, -0.4), land, False)
     return bus / np.max(np.abs(bus))
 
 # ---------------------------------------------------------------- strings (VSCO 2 CE samples)
@@ -323,7 +334,7 @@ def string_note(sec, midi, start, dur, dyn, attack=0.6, release=1.4):
     n = int(total * SR); off = int(0.15 * SR)          # skip the bow-noise onset; we fade in instead
     a = a[off:off + n]; b = b[off:off + n]
     n = min(len(a), len(b)); a, b = a[:n], b[:n]
-    tt = t_axis(n); ta = start + tt
+    tt = t_axis(n); ta = W_inv(start + tt)
     d = dyn(ta)[:, None]
     y = a * (1 - d) * 1.6 + b * d                      # soft layer is quieter in the source; level-match roughly
     env = np.minimum(1, tt / attack) ** 1.5
@@ -351,8 +362,9 @@ def strings():
         if abs(s - 21.95) < 0.01: att = 0.25
         for sec, notes in voices.items():
             for nm in notes:
-                y, at = string_note(sec, m(nm), s, e - s, dyn, attack=att)
-                place(bus, y * (0.8 if sec == 'cb' else 1.0), at)
+                s2, e2 = float(W(s)), float(W(e))
+                y, at = string_note(sec, m(nm), s2, e2 - s2, dyn, attack=att)
+                place(bus, y * (0.8 if sec == 'cb' else 1.0), at, False)
     level = smooth_env([(0, 0), (8, 0.0), (9.5, 0.45), (14, 0.6), (18, 0.8), (21.9, 1.0), (24, 0.95), (29, 0.8), (30, 0.6)])
     bus *= level[:, None]
     return bus / np.max(np.abs(bus))
@@ -374,23 +386,30 @@ def shankh(dur=1.4):
     return y * env
 
 # ---------------------------------------------------------------- voices
-def load_voice(path):
+def load_voice(path, polish=True):
     x, sr = sf.read(path)
+    if x.ndim > 1: x = x.mean(1)
     x = signal.resample_poly(x, SR, sr)
     x = hp(x, 90)
-    # a touch of presence and warmth
-    x = x + 0.25 * bp(x, 2500, 5000) + 0.15 * bp(x, 150, 350)
+    if polish:   # a touch of presence and warmth for the plain TTS voice
+        x = x + 0.25 * bp(x, 2500, 5000) + 0.15 * bp(x, 150, 350)
     i = np.where(np.abs(x) > 0.02 * np.max(np.abs(x)))[0]
     x = x[i[0]: i[-1] + int(0.05 * SR)]
-    return x / np.max(np.abs(x))
+    # match loudness on the speech itself, not on peaks
+    a = np.abs(x); active = a > 0.05 * a.max()
+    return x / np.sqrt(np.mean(x[active] ** 2)) * 0.1
+
+SITA = load_voice(os.path.join(HERE, 'tts', 'sita_aarohi.wav'), polish=False)
+RAM = load_voice(os.path.join(HERE, 'tts', 'ram_natural.wav'))
+RAM_AT = RAM_END - len(RAM) / SR
+SITA_AT = RAM_AT - GAP - len(SITA) / SR
+_W_NEW[:] = [0, SITA_AT, SITA_AT + len(SITA) / SR, RAM_AT, RAM_END, 30.0]
 
 def voices():
-    sita = load_voice(os.path.join(HERE, 'tts', 'sita_final.wav'))
-    ram = load_voice(os.path.join(HERE, 'tts', 'ram_final.wav'))
-    ram_at = SITA_AT + len(sita) / SR + GAP
+    sita, ram, ram_at = SITA, RAM, RAM_AT
     bus = np.zeros((N, 2))
-    place(bus, stereo(sita * 0.92, -0.06), SITA_AT)
-    place(bus, stereo(ram * 1.0, 0.06), ram_at)
+    place(bus, stereo(sita, -0.06), SITA_AT, False)
+    place(bus, stereo(ram, 0.06), ram_at, False)
     dry = bus.copy()
     bus = reverb(bus, ROOM, 0.10) + reverb(bus, HALL, 0.0) * 0          # small natural space
     bus = bus * 0.9 + 0.1 * (reverb(dry, HALL, 1.0))
@@ -401,7 +420,7 @@ def main():
     tan = tanpura(); ban = bansuri(); bel = bells(); fo = forest(); per = percussion(); stg = strings()
     vo, ram_at, ram_end = voices()
     sh = np.zeros((N, 2)); sh_at = ram_end - 0.65
-    place(sh, stereo(shankh(DUR - sh_at + 0.2), 0.0), sh_at)
+    place(sh, stereo(shankh(DUR - sh_at + 0.2), 0.0), sh_at, False)
     print(f'Sita {SITA_AT:.2f}-{ram_at - GAP:.2f}s  Ram {ram_at:.2f}-{ram_end:.2f}s  shankh from {sh_at:.2f}s')
 
     music = (0.30 * lp(tan, 4500) + 0.55 * reverb(ban, HALL, 0.38) + 0.32 * reverb(bel, HALL, 0.45) + 0.20 * fo
@@ -419,11 +438,11 @@ def main():
     g = np.zeros(N); s = 0.0
     for i in range(N):
         e = env[i]; c = att if e > s else rel; s = c * s + (1 - c) * e; g[i] = s
-    duck_db = -6.0 * g - 2.0 * smooth_env([(0, 0), (21.6, 0), (22.0, 1), (ram_end, 1), (ram_end + 0.2, 0)])
+    duck_db = -6.0 * g - 2.0 * smooth_env([(0, 0), (SITA_AT - 0.4, 0), (SITA_AT, 1), (ram_end, 1), (ram_end + 0.2, 0)], warp=False)
     music *= (10 ** (duck_db / 20))[:, None]
     music += tail * (10 ** (-11.0 * g / 20))[:, None]   # the ending ducks only lightly
 
-    master_fade = smooth_env([(0, 0), (0.25, 1), (29.72, 1), (30.0, 0)])
+    master_fade = smooth_env([(0, 0), (0.25, 1), (29.72, 1), (30.0, 0)], warp=False)
     music *= master_fade[:, None]
 
     def norm(x, peak_db): return x * (10 ** (peak_db / 20) / np.max(np.abs(x)))
