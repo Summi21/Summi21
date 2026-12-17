@@ -1,0 +1,29 @@
+{
+  "output": "hindi_reel.mp4",
+  "top_text": "उन्होंने पति की लंबी उम्र के लिए\nमाँग में सिंदूर लगाया",
+  "bottom_text": "तो उन्होंने पूरा शरीर सिंदूर से रंग लिया",
+  "subtitles": [
+    {"start": 4.0,  "end": 6.0,  "text": "माता, आप यह लाल सिंदूर क्यों लगाती हैं?"},
+    {"start": 7.0,  "end": 10.0, "text": "इससे श्रीराम की आयु लंबी होती है।"},
+    {"start": 21.0, "end": 23.0, "text": "अगर थोड़ा सा सिंदूर लंबी उम्र देता है,"},
+    {"start": 23.0, "end": 26.0, "text": "तो इतना सिंदूर प्रभु को अमर कर देगा!"}
+  ],
+  "shots": [
+    {"file": "clips/01.mp4", "duration": 1},
+    {"file": "clips/02.mp4", "duration": 2},
+    {"file": "clips/03.mp4", "duration": 3},
+    {"file": "clips/04.mp4", "duration": 4},
+    {"file": "clips/05.mp4", "duration": 2},
+    {"file": "clips/06.mp4", "duration": 2},
+    {"file": "clips/07.mp4", "duration": 3},
+    {"file": "clips/08.mp4", "duration": 3},
+    {"file": "clips/09.mp4", "duration": 6},
+    {"file": "clips/10.mp4", "duration": 3},
+    {"file": "clips/11.mp4", "duration": 1}
+  ],
+  "voice": "audio/hindi_voice.mp3",
+  "music": "audio/music.mp3",
+  "voice_volume": 1.0,
+  "music_volume": 0.35,
+  "style": {"font": "Noto Sans Devanagari", "caption_size": 46, "subtitle_size": 36}
+}
