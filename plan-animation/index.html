@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recharge plan comparison</title>
+<meta name="claude:search" content="A vertical 9:16 2D motion graphics animation comparing two mobile recharge plans: ₹198 for 14 days (₹14 per day) versus ₹349 for 28 days (₹12 per day), with a slot to add a logo. Animated price tags, per-day bars and a savings counter play in a loop. Like a short reel or story explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120b3a;--a:#ff4d6d;--b:#2ee6a6;--y:#ffd23f;--ink:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#05030f;font-family:"Baloo 2",system-ui,sans-serif;color:var(--ink);overflow:hidden}
+#wrap{position:relative;height:min(100vh,177.78vw);aspect-ratio:9/16}
+#st{position:absolute;inset:0;width:540px;height:960px;transform-origin:0 0;background:radial-gradient(120% 80% at 50% 0%,#3a1c9c 0%,var(--bg) 60%);overflow:hidden;border-radius:18px}
+.blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;animation:float 9s ease-in-out infinite alternate}
+@keyframes float{to{transform:translate(40px,-60px) scale(1.2)}}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center;opacity:0;pointer-events:none}
+.sc.on{opacity:1}
+.sc>*{opacity:0;transform:translateY(40px) scale(.9)}
+.sc.on>*{animation:in .7s cubic-bezier(.2,1.4,.4,1) forwards}
+.sc.on>*:nth-child(2){animation-delay:.35s}.sc.on>*:nth-child(3){animation-delay:.7s}.sc.on>*:nth-child(4){animation-delay:1.05s}.sc.on>*:nth-child(5){animation-delay:1.4s}
+@keyframes in{to{opacity:1;transform:none}}
+h1{font-size:76px;line-height:1;margin:0 0 20px;font-weight:800}
+h2{font-size:46px;line-height:1.05;margin:0 0 24px;font-weight:800}
+p{font-size:30px;margin:8px 0;line-height:1.2}
+.phone{width:150px;height:260px;border:8px solid #fff;border-radius:34px;position:relative;margin-bottom:30px;background:#ffffff14}
+.phone::after{content:"";position:absolute;top:12px;left:50%;width:44px;height:8px;margin-left:-22px;border-radius:5px;background:#fff}
+.phone b{position:absolute;inset:0;display:grid;place-items:center;font-size:80px;color:var(--y)}
+.tag{width:400px;border-radius:30px;padding:28px;margin:12px 0;color:#120b3a}
+.tag small{display:block;font-size:26px;font-weight:700}
+.tag strong{font-size:92px;line-height:1}
+.ta{background:var(--a)}.tb{background:var(--b)}
+.eq{font-size:40px;font-weight:700;background:#ffffff18;border-radius:20px;padding:14px 26px}
+.eq span{color:var(--y)}
+.bars{width:440px;display:flex;gap:40px;justify-content:center;align-items:flex-end;height:420px;margin-bottom:20px}
+.bar{width:150px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.bar i{display:block;width:100%;border-radius:20px 20px 8px 8px;height:0;transition:height 1.2s cubic-bezier(.2,1.2,.4,1)}
+.bar em{font-style:normal;font-size:54px;font-weight:800;margin-bottom:8px}
+.bar span{font-size:26px;margin-top:10px}
+.big{font-size:130px;font-weight:800;color:var(--y);line-height:1;text-shadow:0 8px 0 #0004}
+.row{display:flex;gap:14px;width:440px}
+.box{flex:1;background:#ffffff18;border-radius:22px;padding:18px 8px}
+.box b{display:block;font-size:44px;color:var(--b);line-height:1}
+.box small{font-size:22px}
+.win{background:var(--b);color:#120b3a;border-radius:30px;padding:22px 34px;font-size:46px;font-weight:800}
+.note{font-size:22px;opacity:.75;margin-top:24px}
+.logo{width:220px;height:220px;border-radius:50%;border:4px dashed #ffffff88;display:grid;place-items:center;margin-bottom:40px;cursor:pointer;background:#ffffff10 center/contain no-repeat;font-size:28px;font-weight:700}
+.logo.has{border:0}.logo.has span{display:none}.logo.sm{width:140px;height:140px;margin-bottom:20px;border:0}
+.vs{display:flex;align-items:center;gap:20px}.vs b{font-size:72px;font-weight:800;padding:6px 22px;border-radius:24px;color:#120b3a}.vs i{font-style:normal;font-size:40px;font-weight:800;color:var(--y)}
+.pa{background:var(--a)}.pb{background:var(--b)}
+.eq{margin:8px 0}.tag strong{font-size:110px}
+#prog{position:absolute;left:0;bottom:0;height:8px;background:var(--y);width:0}
+#rp{position:absolute;right:14px;top:14px;z-index:2;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#ffffff26;color:#fff;font:700 18px "Baloo 2",sans-serif;cursor:pointer}
+#rp:focus-visible{outline:3px solid var(--y)}
+.coin{position:absolute;width:46px;height:46px;border-radius:50%;background:var(--y);color:#120b3a;font-weight:800;font-size:28px;display:grid;place-items:center;top:-60px;animation:drop 2.4s linear infinite}
+@keyframes drop{to{transform:translateY(1100px) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="st">
+  <div class="blob" style="width:300px;height:300px;background:#ff4d6d;left:-80px;top:120px"></div>
+  <div class="blob" style="width:340px;height:340px;background:#2ee6a6;right:-120px;bottom:80px;animation-delay:-4s"></div>
+  <div id="coins"></div>
+  <button id="rp">↻</button>
+
+  <section class="sc" data-t="3200">
+    <label class="logo" id="logo" title="Add logo"><input type="file" id="lf" accept="image/*" hidden><span>+ LOGO</span></label>
+    <div class="vs"><b class="pa">₹198</b><i>vs</i><b class="pb">₹349</b></div>
+  </section>
+
+  <section class="sc" data-t="3600">
+    <div class="tag ta"><strong>₹198</strong></div>
+    <div class="eq">📅 14 days</div>
+    <div class="eq"><span>₹14 / day</span></div>
+  </section>
+
+  <section class="sc" data-t="3600">
+    <div class="tag tb"><strong>₹349</strong></div>
+    <div class="eq">📅 28 days</div>
+    <div class="eq"><span>₹12 / day</span></div>
+  </section>
+
+  <section class="sc" data-t="4200" id="sBars">
+    <div class="bars">
+      <div class="bar"><em>₹14</em><i style="background:var(--a)" data-h="100%"></i><span>₹198</span></div>
+      <div class="bar"><em>₹12</em><i style="background:var(--b)" data-h="88%"></i><span>₹349</span></div>
+    </div>
+    <div class="eq">₹ / day</div>
+  </section>
+
+  <section class="sc" data-t="4600" id="sSave">
+    <div class="row">
+      <div class="box"><small>₹198 × 2</small><b style="color:var(--a)">₹396</b></div>
+      <div class="box"><small>₹349 × 1</small><b>₹349</b></div>
+    </div>
+    <div class="eq">📅 28 days</div>
+    <div class="big" id="cnt">₹0</div>
+    <div class="eq"><span>saved / year</span></div>
+  </section>
+
+  <section class="sc" data-t="4400">
+    <div class="logo sm" data-clone></div>
+    <div class="win">₹349 ✓</div>
+    <div class="eq">💰 ₹47 saved / 28 days</div>
+    <p class="note">Unofficial comparison</p>
+  </section>
+
+  <div id="prog"></div>
+</div></div>
+
+<script>
+{
+const st=document.getElementById('st'),wrap=document.getElementById('wrap');
+const fit=()=>{st.style.transform=`scale(${wrap.clientWidth/540})`};
+const ro=new ResizeObserver(fit);ro.observe(wrap);fit();
+
+const coins=document.getElementById('coins');
+coins.innerHTML=Array.from({length:10},(_,i)=>`<div class="coin" style="left:${8+i*9}%;animation-delay:${-i*0.37}s;animation-duration:${2+i%3*0.6}s">₹</div>`).join('');
+coins.style.display='none';
+
+const sc=[...document.querySelectorAll('.sc')],prog=document.getElementById('prog');
+const total=sc.reduce((s,e)=>s+ +e.dataset.t,0);
+let i=-1,tm,t0;
+
+function count(){
+  const el=document.getElementById('cnt'),s=performance.now();
+  const f=n=>{const p=Math.min((n-s)/1600,1);el.textContent='₹'+Math.round(611*(1-(1-p)**3));if(p<1)requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+}
+function show(n){
+  sc.forEach(e=>e.classList.remove('on'));
+  const e=sc[n];void e.offsetWidth;e.classList.add('on');
+  document.querySelectorAll('.bar i').forEach(b=>b.style.height='0');
+  if(e.id==='sBars')setTimeout(()=>e.querySelectorAll('.bar i').forEach(b=>b.style.height=b.dataset.h),500);
+  coins.style.display=e.id==='sSave'?'block':'none';
+  if(e.id==='sSave')setTimeout(count,400);
+}
+function next(){
+  i=(i+1)%sc.length;if(i===0)t0=performance.now();
+  show(i);tm=setTimeout(next,+sc[i].dataset.t);
+}
+function tick(n){prog.style.width=Math.min((n-t0)/total*100,100)+'%';requestAnimationFrame(tick)}
+const setLogo=u=>document.querySelectorAll('.logo').forEach(l=>{l.style.backgroundImage=`url(${u})`;l.classList.add('has')});
+try{const u=localStorage.getItem('planLogo');if(u)setLogo(u)}catch(e){}
+document.getElementById('lf').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{setLogo(r.result);try{localStorage.setItem('planLogo',r.result)}catch(e){}};r.readAsDataURL(f)});
+document.getElementById('rp').addEventListener('click',()=>{clearTimeout(tm);i=-1;next()});
+next();requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
