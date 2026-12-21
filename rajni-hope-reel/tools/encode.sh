@@ -8,5 +8,5 @@ ffmpeg -v error -y -i "$VOICE" -i "$MUSIC" -filter_complex \
  -c:a pcm_s16le "$OUT/mix.wav"
 ffmpeg -v error -y -framerate 30 -i "$FR/f%05d.jpg" -i "$OUT/mix.wav" -c:v libx264 -preset slow -crf 19 -maxrate 14M -bufsize 28M -pix_fmt yuv420p -profile:v high -movflags +faststart \
  -c:a aac -b:a 256k -shortest "$OUT/Rajni_Hope_Mauli_Reel_1080x1920.mp4"
-ffmpeg -v error -y -i "$OUT/Rajni_Hope_Mauli_Reel_1080x1920.mp4" -vf "scale=2160:3840:flags=lanczos,unsharp=5:5:0.6:5:5:0.0" -c:v libx264 -preset medium -crf 21 -maxrate 40M -bufsize 80M -pix_fmt yuv420p -profile:v high -level 5.2 -movflags +faststart -c:a copy "$OUT/Rajni_Hope_Mauli_Reel_4K_2160x3840.mp4"
+[ "${SKIP4K:-0}" = 1 ] || ffmpeg -v error -y -i "$OUT/Rajni_Hope_Mauli_Reel_1080x1920.mp4" -vf "scale=2160:3840:flags=lanczos,unsharp=5:5:0.6:5:5:0.0" -c:v libx264 -preset medium -crf 21 -maxrate 40M -bufsize 80M -pix_fmt yuv420p -profile:v high -level 5.2 -movflags +faststart -c:a copy "$OUT/Rajni_Hope_Mauli_Reel_4K_2160x3840.mp4"
 rm "$OUT/mix.wav"; ls -la "$OUT"
