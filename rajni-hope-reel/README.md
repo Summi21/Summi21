@@ -5,7 +5,7 @@ A 60-second vertical reel (1080×1920, plus a 2160×3840 upscale) made entirely 
 ## Story and shots (timed to the voiceover)
 | Time | Shot |
 |---|---|
-| 0–9.5 s | Top-down drone view, descending through clouds over the hills of Mauli (title: मौली गाँव) |
+| 0–9.5 s | Top-down drone view, descending through clouds over the hills of Mauli (title: मोली गाँव) |
 | 9.5–16 s | Orbit over the terraced village (memories with grandmother, warm sepia) |
 | 16–19.5 s | Dusk; a glowing "dream" rises from the village |
 | 19.5–30 s | Night city fly-through (study, hard work, standing on her own feet), dawn over the skyline |

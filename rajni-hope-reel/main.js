@@ -838,7 +838,7 @@ function photoShot(P, u, t, o) {
 // ---------------- DOM overlays ----------------
 const $ = id => document.getElementById(id);
 const CAPS = [
-  [0.15, 4.1, 'पौड़ी गढ़वाल के <span class=hl>मौली गाँव</span> में एक छोटी सी बच्ची ने'],
+  [0.15, 4.1, 'पौड़ी गढ़वाल के <span class=hl>मोली गाँव</span> में एक छोटी सी बच्ची ने'],
   [4.1, 6.4, 'बचपन से ही पहाड़ों की खूबसूरती के साथ'],
   [6.4, 9.0, 'यहाँ की जिंदगी का <span class=hl>संघर्ष</span> भी देखा था।'],
   [9.45, 11.75, 'जब भी वो अपने परिवार के साथ गाँव आती,'],
@@ -848,7 +848,7 @@ const CAPS = [
   [22.0, 25.55, '<span class=hl>पढ़ाई</span> की, <span class=hl>मेहनत</span> की और अपने पैरों पर खड़ी हुई।'],
   [25.65, 29.8, 'लेकिन शहर में सफलता पाने के बाद भी वो अपनी <span class=hl>मिट्टी</span> को नहीं भूली।'],
   [29.95, 31.35, 'वो लौटी अपने गाँव,'],
-  [31.4, 35.35, 'उसी <span class=hl>मौली</span> में, जहाँ उसके सपनों ने पहली बार जन्म लिया था।'],
+  [31.4, 35.35, 'उसी <span class=hl>मोली</span> में, जहाँ उसके सपनों ने पहली बार जन्म लिया था।'],
   [35.4, 37.6, 'उसने गाँव के <span class=hl>विकास</span> की शुरुआत की,'],
   [37.6, 40.2, 'एक छोटे से मंदिर को <span class=hl>भव्य स्वरूप</span> दिया'],
   [40.2, 41.8, 'और अपनी जन्मभूमि के लिए'],
@@ -872,7 +872,7 @@ function overlays(t) {
   // opening titles
   const o1 = win(t, 1.2, 8.8, 0.8, 0.7);
   $('kicker').textContent = 'उत्तराखंड · पौड़ी गढ़वाल'; show($('kicker'), o1, (1 - smooth(1.2, 2.2, t)) * 30);
-  $('title').textContent = 'मौली गाँव'; show($('title'), win(t, 1.8, 8.8, 0.9, 0.7), (1 - easeOut(smooth(1.8, 3, t))) * 40, 0.92 + 0.08 * easeOut(smooth(1.8, 3, t)) + (t - 1.8) * 0.004);
+  $('title').textContent = 'मोली गाँव'; show($('title'), win(t, 1.8, 8.8, 0.9, 0.7), (1 - easeOut(smooth(1.8, 3, t))) * 40, 0.92 + 0.08 * easeOut(smooth(1.8, 3, t)) + (t - 1.8) * 0.004);
   $('sub').textContent = 'एक सपना · एक संघर्ष · एक उम्मीद'; show($('sub'), win(t, 3.0, 8.8, 0.8, 0.7), 0);
   // section words
   let wtxt = '', wop = 0, wsc = 1;
@@ -945,7 +945,7 @@ function renderAt(t) {
     PT.card.scale.setScalar(1.45); PT.frame.scale.setScalar(1.45); PT.card.position.y = PT.frame.position.y = 0.12;
     PP.card.scale.setScalar(1.15); PP.frame.scale.setScalar(1.15); PP.card.position.set(-1.3, 0.12, 0); PP.frame.position.set(-1.3, 0.12, -0.05);
   }
-  await document.fonts.load('400 100px Rozha', 'मौली'); await document.fonts.load('800 60px Mukta', 'मौली HOPE'); await document.fonts.load('600 60px Mukta', 'मौली'); await document.fonts.load('700 100px Cinzel', 'HOPE');
+  await document.fonts.load('400 100px Rozha', 'मोली'); await document.fonts.load('800 60px Mukta', 'मोली HOPE'); await document.fonts.load('600 60px Mukta', 'मोली'); await document.fonts.load('700 100px Cinzel', 'HOPE');
   await document.fonts.ready;
   window.renderAt = renderAt;
   renderAt(parseFloat(params.get('t') || '3'));
