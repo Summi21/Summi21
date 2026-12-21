@@ -647,8 +647,9 @@ let PT, PP;
 
 // ================= TIMELINE =================
 // shots: [start, end, fn(localT 0..1, t) => {scene, camera, post}]
+const baseShots = [];
+function shot(a, b, fn) { baseShots.push({ a, b, fn }); }
 const shots = [];
-function shot(a, b, fn) { shots.push({ a, b, fn }); }
 
 // S1: top-down above the clouds -> descend through clouds -> reveal the hills of Mauli
 shot(0, 5.7, (u, t) => {
@@ -778,6 +779,45 @@ shot(48.0, 60.0, (u, t) => {
     s.material.opacity = smooth(0, 0.8, age) * 0.95; s.scale.setScalar(9 + Math.sin(age * 9 + delay * 7) * 0.8); });
   return { scene: world, camera: cam, post: { bloom: 0.6, vig: 0.4, warm: 0.3 } };
 });
+
+
+// ================= EDIT: short cuts (2–3 s each), each with its own camera angle =================
+const [S1, SA, SB, SC, S4, S5, S6, S7, S8, S9, S10] = baseShots;
+function cut(a, b, base, u0, u1, camFn) {
+  shots.push({ a, b, fn: (u, t) => { const uu = lerp(u0, u1, u); const r = base.fn(uu, t); if (camFn) camFn(u, t, uu, r); return r; } });
+}
+const gPos = () => KPOS.clone().addScaledVector(toTemple, 8);
+const dPos = uu => KPOS.clone().addScaledVector(sideDir, lerp(-4.5, 3.5, uu)).addScaledVector(toTemple, 6);
+cut(0.0, 2.8, S1, 0.0, 0.42);
+cut(2.8, 5.3, S1, 0.55, 1.0);
+cut(5.0, 7.4, SA, 0.0, 0.4);
+cut(7.4, 9.9, SA, 0.5, 1.0, (u) => { const gp = gPos(); const pos = gp.clone().addScaledVector(toTemple, lerp(2.6, 2.2, u)).addScaledVector(sideDir, 0.9); pos.y = gp.y + 0.55;
+  const tg = gp.clone(); tg.y = gp.y + 1.0; setCam(pos, tg, 44); girl.userData.head.rotation.y = 0.15; });
+cut(9.5, 12.0, SB, 0.0, 0.38);
+cut(12.0, 14.0, SB, 0.38, 0.68, (u, t, uu) => { const dp = dPos(uu); const pos = dp.clone().addScaledVector(sideDir, lerp(2.6, 2.3, u)).addScaledVector(toTemple, 0.5); pos.y = dp.y + 0.45;
+  const tg = dp.clone(); tg.y += 1.55; setCam(pos, tg, 50); });
+cut(14.0, 16.2, SB, 0.68, 1.0, (u, t, uu) => { const dp = dPos(uu); const pos = dp.clone().addScaledVector(sideDir, -lerp(5.0, 6.0, u)).addScaledVector(toTemple, -1.2); pos.y = dp.y + 2.6;
+  const tg = dp.clone().addScaledVector(sideDir, 6); tg.y += 0.4; setCam(pos, tg, 50); });
+cut(15.8, 17.9, SC, 0.0, 0.5);
+cut(17.9, 19.9, SC, 0.5, 1.0, (u, t) => { const gp = gPos(); const pos = gp.clone().addScaledVector(toTemple, -12).addScaledVector(sideDir, 3.5); pos.y = gp.y + 0.8;
+  const tg = gp.clone().addScaledVector(toTemple, 30); tg.y = gp.y + lerp(30, 70, u); setCam(pos, tg, 62); orb.scale.setScalar(9); orbTrail.forEach(sp => sp.scale.multiplyScalar(0.4)); clouds.forEach(c => { c.visible = false; }); });
+cut(19.5, 21.9, S4, 0.0, 0.42);
+cut(21.9, 24.0, S4, 0.42, 0.7, (u) => { const z = CITY.z - lerp(420, 520, u); const pos = V3(CITY.x + 18, 5, z); setCam(pos, V3(CITY.x + 70, 260, z - 90), 72, 0.1); });
+cut(24.0, 26.2, S4, 0.7, 1.0);
+cut(25.8, 28.1, S5, 0.0, 0.45);
+cut(28.1, 30.4, S5, 0.6, 1.0, (u) => { const pos = V3(CITY.x - 160, lerp(230, 260, u), CITY.z - 700 + u * 40); setCam(pos, V3(CITY.x + 500, 330, CITY.z - 1500), 55); });
+cut(30.0, 32.9, S6, 0.0, 0.5);
+cut(32.9, 35.8, S6, 0.55, 1.0);
+cut(35.4, 37.9, S7, 0.0, 0.5);
+cut(37.9, 40.4, S7, 0.5, 1.0, (u) => { const pos = TEMPLE.clone().add(V3(lerp(17, 13, u), 2.0, lerp(24, 20, u))); setCam(pos, TEMPLE.clone().add(V3(-6, lerp(9, 12, u), -4)), 44); });
+cut(40.0, 42.2, S8, 0.0, 0.5);
+cut(42.2, 44.4, S8, 0.5, 1.0, (u) => { PT.c.position.set(lerp(1.0, 0.7, u), 0.55, lerp(3.4, 3.0, u)); PT.c.lookAt(0.25, 0.45, 0.4); });
+cut(44.0, 46.2, S9, 0.0, 0.5);
+cut(46.2, 48.4, S9, 0.5, 1.0, (u) => { PP.c.position.set(lerp(-0.4, -0.25, u), 0.5, lerp(4.2, 3.8, u)); PP.c.lookAt(0, 0.45, 0.3); });
+cut(48.0, 51.0, S10, 0.0, 0.25);
+cut(51.0, 53.9, S10, 0.25, 0.55, (u, t) => { const pos = V3(VIL.x + 60, villageY + 6, VIL.y + 110); above(pos, 6); setCam(pos, V3(VIL.x - 20, villageY + lerp(90, 160, u), VIL.y - 40), 64); });
+cut(53.9, 56.5, S10, 0.55, 0.8);
+cut(56.5, 60.0, S10, 0.8, 1.0);
 
 function photoShot(P, u, t, o) {
   const e = ease(u);
