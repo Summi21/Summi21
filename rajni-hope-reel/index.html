@@ -39,6 +39,21 @@ canvas { display: block; }
 #letterbox { position:absolute; inset:0; pointer-events:none;
   background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 70%, rgba(0,0,0,.7) 100%); }
 #black { position:absolute; inset:0; background:#000; opacity:0; }
+
+/* 16:9 landscape layout */
+body.land #kicker { top: 70px; font-size: 34px; }
+body.land #title { top: 110px; font-size: 112px; }
+body.land #sub { top: 262px; font-size: 32px; }
+body.land #words { top: 90px; font-size: 92px; }
+body.land #hope { top: 230px; font-size: 200px; letter-spacing: 24px; }
+body.land #hopeSub { top: 470px; font-size: 54px; }
+body.land #name { top: 380px; left: 1100px; right: 40px; font-size: 104px; }
+body.land #nameSub { top: 520px; left: 1100px; right: 40px; font-size: 36px; }
+body.land #endTitle { top: 360px; font-size: 112px; }
+body.land #endSub { top: 505px; font-size: 44px; }
+body.land #endTag { top: 575px; font-size: 32px; }
+body.land #cap { top: 920px; padding: 0 260px; font-size: 46px; }
+body.land #letterbox { background: linear-gradient(180deg, rgba(0,0,0,.45) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 68%, rgba(0,0,0,.7) 100%); }
 </style>
 <script type="importmap">
 { "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }

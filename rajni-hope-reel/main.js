@@ -6,8 +6,10 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const W = 1080, H = 1920;
 const params = new URLSearchParams(location.search);
+const LAND = params.get('ar') === '169';
+const W = LAND ? 1920 : 1080, H = LAND ? 1080 : 1920;
+if (LAND) { document.body.classList.add('land'); const st = document.getElementById('stage'); st.style.width = W + 'px'; st.style.height = H + 'px'; }
 const SCALE = parseFloat(params.get('scale') || '1');
 
 // ---------------- helpers ----------------
@@ -811,9 +813,9 @@ cut(32.9, 35.8, S6, 0.55, 1.0);
 cut(35.4, 37.9, S7, 0.0, 0.5);
 cut(37.9, 40.4, S7, 0.5, 1.0, (u) => { const pos = TEMPLE.clone().add(V3(lerp(17, 13, u), 2.0, lerp(24, 20, u))); setCam(pos, TEMPLE.clone().add(V3(-6, lerp(9, 12, u), -4)), 44); });
 cut(40.0, 42.2, S8, 0.0, 0.5);
-cut(42.2, 44.4, S8, 0.5, 1.0, (u) => { PT.c.position.set(lerp(1.0, 0.7, u), 0.55, lerp(3.4, 3.0, u)); PT.c.lookAt(0.25, 0.45, 0.4); });
+cut(42.2, 44.4, S8, 0.5, 1.0, (u) => { if (LAND) { PT.c.position.set(lerp(0.8, 0.5, u), 0.3, lerp(5.6, 5.0, u)); PT.c.lookAt(0.2, 0.2, 0.4); } else { PT.c.position.set(lerp(1.0, 0.7, u), 0.55, lerp(3.4, 3.0, u)); PT.c.lookAt(0.25, 0.45, 0.4); } });
 cut(44.0, 46.2, S9, 0.0, 0.5);
-cut(46.2, 48.4, S9, 0.5, 1.0, (u) => { PP.c.position.set(lerp(-0.4, -0.25, u), 0.5, lerp(4.2, 3.8, u)); PP.c.lookAt(0, 0.45, 0.3); });
+cut(46.2, 48.4, S9, 0.5, 1.0, (u) => { if (LAND) { PP.c.position.set(lerp(-0.2, 0.0, u), 0.2, lerp(6.0, 5.5, u)); PP.c.lookAt(0.2, 0.15, 0.3); } else { PP.c.position.set(lerp(-0.4, -0.25, u), 0.5, lerp(4.2, 3.8, u)); PP.c.lookAt(0, 0.45, 0.3); } });
 cut(48.0, 51.0, S10, 0.0, 0.25);
 cut(51.0, 53.9, S10, 0.25, 0.55, (u, t) => { const pos = V3(VIL.x + 60, villageY + 6, VIL.y + 110); above(pos, 6); setCam(pos, V3(VIL.x - 20, villageY + lerp(90, 160, u), VIL.y - 40), 64); });
 cut(53.9, 56.5, S10, 0.55, 0.8);
@@ -939,6 +941,10 @@ function renderAt(t) {
   PP = photoScene(tP, tPd, tPb, 1976 / 1648); PP.U.amount.value = 0.35;
   PP.card.scale.setScalar(0.82); PP.frame.scale.setScalar(0.82);
   PT.card.position.y = 0.25; PT.frame.position.y = 0.25; PP.card.position.y = 0.55; PP.frame.position.y = 0.55;
+  if (LAND) {
+    PT.card.scale.setScalar(1.45); PT.frame.scale.setScalar(1.45); PT.card.position.y = PT.frame.position.y = 0.12;
+    PP.card.scale.setScalar(1.15); PP.frame.scale.setScalar(1.15); PP.card.position.set(-1.3, 0.12, 0); PP.frame.position.set(-1.3, 0.12, -0.05);
+  }
   await document.fonts.load('400 100px Rozha', 'मौली'); await document.fonts.load('800 60px Mukta', 'मौली HOPE'); await document.fonts.load('600 60px Mukta', 'मौली'); await document.fonts.load('700 100px Cinzel', 'HOPE');
   await document.fonts.ready;
   window.renderAt = renderAt;

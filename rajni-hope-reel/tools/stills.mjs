@@ -7,10 +7,10 @@ const server = http.createServer((q, r) => { const f = path.join(root, decodeURI
 await new Promise(r => server.listen(0, r));
 fs.mkdirSync(outDir, { recursive: true });
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+const page = await browser.newPage({ viewport: process.env.AR === '169' ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 } });
 page.on('console', m => console.log('PAGE', m.type(), m.text())); page.on('pageerror', e => console.log('PAGEERR', e.message));
 let t0 = Date.now();
-await page.goto(`http://localhost:${server.address().port}/index.html?t=0`);
+await page.goto(`http://localhost:${server.address().port}/index.html?t=0${process.env.AR === '169' ? '&ar=169' : ''}`);
 await page.waitForFunction(() => window.__ready === true, null, { timeout: 300000 });
 console.log('load', (Date.now() - t0) / 1000);
 for (const t of ts) { t0 = Date.now(); await page.evaluate(t => window.renderAt(t), parseFloat(t)); await page.screenshot({ path: `${outDir}/s_${t}.jpg`, type: 'jpeg', quality: 85 }); console.log(t, (Date.now() - t0) / 1000); }

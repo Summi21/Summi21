@@ -12,10 +12,10 @@ const frames = []; for (let i = a; i < b; i++) if (!fs.existsSync(path.join(outD
 const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const S = parseFloat(scale); let done = 0; const start = Date.now();
 async function worker(list) {
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: S });
+  const page = await browser.newPage({ viewport: process.env.AR === '169' ? { width: 1920, height: 1080 } : { width: 1080, height: 1920 }, deviceScaleFactor: S });
   page.on('console', m => { if (m.type() === 'error') console.error('PAGE', m.text()); });
   page.on('pageerror', e => console.error('PAGEERR', e.message));
-  await page.goto(`http://localhost:${port}/index.html?scale=${S}&t=0`);
+  await page.goto(`http://localhost:${port}/index.html?scale=${S}&t=0${process.env.AR === '169' ? '&ar=169' : ''}`);
   await page.waitForFunction(() => window.__ready === true, null, { timeout: 300000 });
   for (const i of list) {
     await page.evaluate(t => window.renderAt(t), i / F);
