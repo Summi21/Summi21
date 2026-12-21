@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Yatra;src:url(fonts/YatraOne.ttf)}
+@font-face{font-family:Tiro;src:url(fonts/TiroDevanagariHindi.ttf)}
+@font-face{font-family:Rozha;src:url(fonts/RozhaOne.ttf)}
+html,body{margin:0;padding:0;background:#000}
+#stage{position:relative;width:720px;height:1280px;overflow:hidden;font-family:Tiro,serif}
+svg{position:absolute;left:0;top:0}
+.title{position:absolute;top:96px;width:720px;text-align:center;font-family:Yatra;color:#fff6d8;
+  text-shadow:0 3px 14px rgba(90,20,0,.85);opacity:0}
+.title .a{font-size:76px;line-height:1.1}
+.title .b{font-size:34px;color:#ffe29a;margin-top:6px}
+#cap{position:absolute;left:40px;right:40px;bottom:70px;min-height:120px;display:flex;align-items:center;justify-content:center}
+.c{position:absolute;left:0;right:0;padding:18px 26px;border-radius:18px;background:rgba(20,10,4,.58);
+  color:#fff4dc;font-size:35px;line-height:1.45;text-align:center;opacity:0;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#chant{position:absolute;top:250px;width:720px;text-align:center;font-family:Yatra;font-size:62px;line-height:1.25;
+  color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.9);opacity:0}
+.card{position:absolute;left:60px;top:250px;width:600px;height:640px;border-radius:18px;
+  background:rgba(255,248,232,.94);box-shadow:0 20px 60px rgba(40,10,0,.45);opacity:0}
+.card .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.k1{font-family:Yatra;font-size:36px;color:#c98a0b}
+.k2{font-family:Rozha;font-size:86px;color:#a3161a;line-height:1.05;margin:8px 0}
+.k3{font-size:32px;color:#1f4d3a;line-height:1.5}
+.k4{font-family:Yatra;font-size:58px;color:#a3161a;margin-top:22px}
+</style></head>
+<body><div id="stage">
+<svg id="bg" width="720" height="1280" viewBox="0 0 720 1280">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop id="s1" offset="0"/><stop id="s2" offset=".55"/><stop id="s3" offset="1"/>
+    </linearGradient>
+    <radialGradient id="sunG"><stop offset="0" stop-color="#fff6cf"/><stop offset=".42" stop-color="#ffd166"/><stop offset=".6" stop-color="#ffb347" stop-opacity=".5"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#e3ebf4"/><stop offset="1" stop-color="#7d93b5"/></linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a12"/><stop offset=".35" stop-color="#f3c24f"/><stop offset=".6" stop-color="#d79a24"/><stop offset="1" stop-color="#6e430a"/></linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6d6258"/><stop offset=".5" stop-color="#a89a8a"/><stop offset="1" stop-color="#5a5048"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#sky)"/>
+  <g id="rays" opacity="0"></g>
+  <circle id="sun" cx="360" cy="900" r="190" fill="url(#sunG)"/>
+  <g id="kites"></g>
+  <g id="world">
+    <path id="far" fill="url(#snow)" d="M-40 830 L60 720 L120 760 L210 600 L270 690 L330 640 L400 520 L470 650 L520 600 L600 700 L660 640 L760 720 L760 1280 L-40 1280Z"/>
+    <path fill="#6b84a8" opacity=".5" d="M210 600 L240 700 L200 760 L170 700Z M400 520 L430 640 L380 720 L360 650Z M520 600 L545 680 L505 720Z"/>
+    <path id="mid" fill="#2f5d50" d="M-40 900 Q90 820 180 870 T360 860 T540 840 T760 880 L760 1280 L-40 1280Z"/>
+    <g fill="none" stroke="#86a95a" stroke-width="3" opacity=".7">
+      <path d="M40 960 Q200 930 360 955"/><path d="M60 990 Q220 965 380 985"/><path d="M420 945 Q560 920 700 940"/><path d="M400 978 Q560 955 710 972"/>
+    </g>
+    <!-- pahadi houses -->
+    <g id="houses"></g>
+    <path id="near" fill="#173d33" d="M-40 1040 Q160 980 330 1030 T760 1010 L760 1280 L-40 1280Z"/>
+    <g id="trees" fill="#0e2a22"></g>
+  </g>
+
+  <!-- S1: ghughuti garland -->
+  <g id="garland" opacity="0"></g>
+  <!-- S2: crows -->
+  <g id="crows"></g>
+  <!-- S3: khichdi + til-gud -->
+  <g id="food" opacity="0">
+    <ellipse cx="360" cy="1010" rx="320" ry="40" fill="#0b211b" opacity=".6"/>
+    <!-- chulha fire -->
+    <g id="fire" transform="translate(220 990)"></g>
+    <!-- handi -->
+    <g transform="translate(220 900)">
+      <path d="M-120 -40 Q-140 60 -60 92 L60 92 Q140 60 120 -40Z" fill="url(#brass)" stroke="#5a3608" stroke-width="3"/>
+      <ellipse cx="0" cy="-40" rx="120" ry="24" fill="#8a5a12"/>
+      <ellipse cx="0" cy="-42" rx="104" ry="18" fill="#f2e6b8"/>
+      <g fill="#e8c96a"><circle cx="-40" cy="-44" r="5"/><circle cx="10" cy="-38" r="5"/><circle cx="45" cy="-46" r="4"/><circle cx="-10" cy="-48" r="4"/></g>
+      <g fill="#6c8a3a"><circle cx="-62" cy="-40" r="3"/><circle cx="28" cy="-44" r="3"/><circle cx="62" cy="-39" r="3"/></g>
+      <path d="M-128 -30 Q-160 -20 -150 10" fill="none" stroke="#5a3608" stroke-width="6"/>
+      <path d="M128 -30 Q160 -20 150 10" fill="none" stroke="#5a3608" stroke-width="6"/>
+      <g id="steam" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".7"></g>
+    </g>
+    <!-- til-gud thali -->
+    <g id="thali" transform="translate(520 930)">
+      <ellipse cx="0" cy="40" rx="140" ry="40" fill="url(#brass)" stroke="#5a3608" stroke-width="3"/>
+      <ellipse cx="0" cy="36" rx="118" ry="30" fill="#e0b448"/>
+      <g id="laddoos"></g>
+    </g>
+    <text x="220" y="1040" text-anchor="middle" font-family="Yatra" font-size="34" fill="#fff6d8">खिचड़ी</text>
+    <text x="520" y="1040" text-anchor="middle" font-family="Yatra" font-size="34" fill="#fff6d8">तिल-गुड़</text>
+  </g>
+  <!-- S4: temple, bell, notes, bunting -->
+  <g id="temple" opacity="0">
+    <g transform="translate(360 1000)">
+      <rect x="-150" y="-30" width="300" height="40" fill="#5a5048"/>
+      <rect x="-120" y="-170" width="240" height="140" fill="url(#stone)" stroke="#3e352e" stroke-width="3"/>
+      <path d="M-40 -30 L-40 -120 Q0 -160 40 -120 L40 -30Z" fill="#2a1a10"/>
+      <g id="sanctum" opacity="0"><circle cx="0" cy="-70" r="40" fill="url(#glow)"/><path d="M-6 -60 Q0 -78 6 -60 Q0 -55 -6 -60Z" fill="#ffd166"/></g>
+      <path d="M-110 -170 L-80 -230 L-90 -230 L-56 -300 L-66 -300 L-30 -380 L-40 -380 L0 -460 L40 -380 L30 -380 L66 -300 L56 -300 L90 -230 L80 -230 L110 -170Z" fill="url(#stone)" stroke="#3e352e" stroke-width="3"/>
+      <path d="M-80 -230 L80 -230 M-56 -300 L56 -300 M-30 -380 L30 -380" stroke="#3e352e" stroke-width="3"/>
+      <circle cx="0" cy="-468" r="12" fill="#d79a24"/>
+      <path d="M0 -480 L0 -560" stroke="#3b2a1a" stroke-width="4"/>
+      <path id="flag" d="M0 -560 L70 -545 L0 -525Z" fill="#e85d04"/>
+      <!-- bell frame -->
+      <path d="M-230 10 L-230 -200 M-140 10 L-140 -200 M-240 -200 L-130 -200" stroke="#3b2a1a" stroke-width="8" fill="none"/>
+      <g id="bell" transform="translate(-185 -200)">
+        <path d="M0 0 L0 30" stroke="#3b2a1a" stroke-width="4"/>
+        <path d="M-26 78 Q-28 34 0 30 Q28 34 26 78Z" fill="url(#brass)" stroke="#5a3608" stroke-width="2"/>
+        <rect x="-30" y="74" width="60" height="8" rx="4" fill="#b07a18"/>
+        <circle cx="0" cy="90" r="6" fill="#5a3608"/>
+      </g>
+      <g id="ring" fill="none" stroke="#fff1c2" stroke-width="3"></g>
+    </g>
+    <g id="notes" font-family="Tiro" fill="#fff6d8"></g>
+    <g id="bunting"></g>
+  </g>
+  <!-- diyas -->
+  <g id="diyas" opacity="0"></g>
+  <!-- falling marigold petals -->
+  <g id="petals"></g>
+</svg>
+
+<div class="title" id="t0"><div class="a">मकर संक्रांति</div><div class="b">सूर्य कु उत्तरायण</div></div>
+<div class="title" id="t1"><div class="a">उत्तरायणी</div><div class="b">घुघुतिया · कुमाऊँ</div></div>
+<div class="title" id="t3"><div class="a">गढ़वाल</div><div class="b">खिचड़ी · तिल-गुड़ · पूजा-पाठ</div></div>
+<div class="title" id="t4"><div class="a" style="font-size:64px">लोक अर आस्था</div></div>
+<div class="title" id="t5"><div class="a">देवभूमि</div><div class="b">उत्तराखंड</div></div>
+<div id="chant">काले कौवा काले,<br>घुघुती माला खा ले…</div>
+
+<div class="card" id="card">
+  <svg width="600" height="640" id="aipan"></svg>
+  <div class="in">
+    <div class="k1">आप सब्बि तैं</div>
+    <div class="k2">मकर संक्रांति</div>
+    <div class="k3">उत्तरायणी अर घुघुतिया की</div>
+    <div class="k4">घणी-घणी बधाई!</div>
+  </div>
+</div>
+<div id="cap"></div>
+</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e}
+let seed=11;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+const $=id=>document.getElementById(id);
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const ease=v=>{v=cl(v);return v<.5?2*v*v:1-Math.pow(-2*v+2,2)/2};
+const win=(t,a,b,f=.5)=>ease(Math.min((t-a)/f,(b-t)/f));
+const lerp=(a,b,v)=>a+(b-a)*v;
+function mix(c1,c2,v){const p=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));const a=p(c1),b=p(c2);
+  return '#'+a.map((x,i)=>Math.round(lerp(x,b[i],v)).toString(16).padStart(2,'0')).join('')}
+
+// ---------- captions (timed to voice-over pauses) ----------
+const CAP=[
+ [0.15,3.3,'उत्तराखंड मा मकर संक्रांति खाली एक त्यौहार नि छ,'],
+ [3.85,8.6,'यो हमारी संस्कृति, परंपरा अर बचपन की मिठास कु त्यौहार छ।'],
+ [9.05,12.7,'कुमाऊँ मा यखै उत्तरायणी अर घुघुतिया का रूप मा मनैंदन,'],
+ [13.05,16.2,'जख घर-घर मा गुड़ अर आटा का घुघुते बणैंदन,'],
+ [16.4,19.6,'अर नौन्याळ घुघुती की माला पैरी कौवा बुलैंदन।'],
+ [23.25,26.55,'गढ़वाल मा भी यख त्यौहार खिचड़ी, तिल-गुड़,'],
+ [26.7,30.75,'पूजा-पाठ अर आपणी पारंपरिक रीत-रिवाजों का साथ मनैंदन।'],
+ [31.1,32.8,'कखि मंदिरों की घंटी,'],
+ [32.85,34.6,'कखि लोकगीतों की गूंज,'],
+ [34.75,37.3,'अर कखि पहाड़ों मा त्यौहार की खुशियां।'],
+ [37.55,40.55,'यखै त छ हमारी देवभूमि की खूबसूरती,'],
+ [40.85,45.2,'जख हर त्यौहार मा बसदू हमारी माटी अर संस्कृति का प्यार।'],
+];
+const capBox=$('cap');
+const capEls=CAP.map(c=>{const d=document.createElement('div');d.className='c';d.textContent=c[2];capBox.appendChild(d);return d});
+
+// ---------- static builds ----------
+// deodars
+const trees=$('trees');
+for(let i=0;i<17;i++){const x=i*46+rnd()*20-20,h=90+rnd()*80,y=1060+rnd()*60;
+  const g=el('g',{transform:`translate(${x} ${y})`},trees);
+  for(let k=0;k<4;k++){const w=(4-k)*12+6,yy=-k*h/4.5;el('path',{d:`M${-w} ${yy} L0 ${yy-h/2.6} L${w} ${yy}Z`},g)}
+  el('rect',{x:-3,y:0,width:6,height:20},g)}
+// houses
+const H=$('houses');
+[[470,905,1],[585,915,.8],[90,935,.85]].forEach(([x,y,s])=>{const g=el('g',{transform:`translate(${x} ${y}) scale(${s})`},H);
+  el('rect',{x:0,y:30,width:110,height:70,fill:'#d9c2a0',stroke:'#5a3a22','stroke-width':3},g);
+  el('path',{d:'M-12 34 L55 -8 L122 34Z',fill:'#6f7c86',stroke:'#3b444b','stroke-width':3},g);
+  el('rect',{x:45,y:58,width:22,height:42,fill:'#7a3b1c'},g);
+  el('rect',{x:12,y:50,width:20,height:18,fill:'#7a3b1c'},g);el('rect',{x:80,y:50,width:20,height:18,fill:'#7a3b1c'},g)});
+// sun rays
+const rays=$('rays');
+for(let i=0;i<18;i++)el('path',{d:'M0 0 L-26 -720 L26 -720Z',fill:'#fff3c4',opacity:.18,transform:`rotate(${i*20})`},rays);
+
+// ghughuti garland: catenary string with ghughute, oranges, dhal, talwar, damru
+const GL=$('garland');const gPath=el('path',{fill:'none',stroke:'#c1121f','stroke-width':4},GL);
+const GITEMS=[];const types=['g','o','g','d','g','o','g','t','g','o','g','m','g'];
+types.forEach((ty,i)=>{const g=el('g',{},GL);const it=el('g',{},g);
+  if(ty==='g'){ // ghughuta: twisted dough figure
+    el('path',{d:'M-18 0 C-18 -22 4 -22 0 0 C-4 22 18 22 18 0',fill:'none',stroke:'#7a4110','stroke-width':15,'stroke-linecap':'round'},it);
+    el('path',{d:'M-18 0 C-18 -22 4 -22 0 0 C-4 22 18 22 18 0',fill:'none',stroke:'#c47a2c','stroke-width':9,'stroke-linecap':'round'},it);
+  }else if(ty==='o'){el('circle',{r:17,fill:'#f28c28',stroke:'#b85c0b','stroke-width':2},it);el('path',{d:'M0 -17 L5 -24 L10 -20',stroke:'#2f6b2f','stroke-width':3,fill:'#3f8f3f'},it)}
+  else if(ty==='d'){el('circle',{r:20,fill:'#c47a2c',stroke:'#7a4110','stroke-width':4},it);el('circle',{r:6,fill:'#7a4110'},it)}
+  else if(ty==='t'){el('path',{d:'M0 -6 Q14 18 4 42 Q-4 18 -6 -6Z',fill:'#d79a5a',stroke:'#7a4110','stroke-width':3},it);el('rect',{x:-12,y:-12,width:22,height:7,fill:'#7a4110'},it)}
+  else{el('path',{d:'M-14 -18 L14 -18 L0 0Z M-14 18 L14 18 L0 0Z',fill:'#c47a2c',stroke:'#7a4110','stroke-width':3},it)}
+  GITEMS.push({g,it,i,n:types.length})});
+function garlandAt(t){ // returns point on catenary
+  const sway=Math.sin(t*1.6)*10;
+  return u=>{const x=lerp(30,690,u);const y=420+Math.sin(u*Math.PI)*170+Math.sin(u*Math.PI)*sway;return [x,y]}}
+
+// crows
+const CR=[];const crowsG=$('crows');
+for(let i=0;i<5;i++){const g=el('g',{opacity:0},crowsG);
+  const lw=el('path',{d:'M0 0 Q-30 -26 -62 -10 Q-34 -6 0 6Z',fill:'#111'},g);
+  const rw=el('path',{d:'M0 0 Q30 -26 62 -10 Q34 -6 0 6Z',fill:'#1c1c1c'},g);
+  el('ellipse',{cx:0,cy:4,rx:28,ry:11,fill:'#0b0b0b'},g);
+  el('circle',{cx:28,cy:-2,r:10,fill:'#0b0b0b'},g);
+  el('path',{d:'M36 -4 L52 0 L36 3Z',fill:'#333'},g);
+  el('circle',{cx:31,cy:-4,r:2,fill:'#fff'},g);
+  el('path',{d:'M-26 4 L-46 -2 L-46 12Z',fill:'#0b0b0b'},g);
+  CR.push({g,lw,rw,sx:-120-i*90,sy:300+rnd()*240,tx:120+i*120,ty:470+Math.sin(i*1.7)*90+(i%2)*40,ph:rnd()*6,s:.7+rnd()*.4,d:i*.25})}
+
+// steam & fire & laddoos
+const ST=$('steam');const steams=[0,1,2].map(i=>el('path',{},ST));
+const FI=$('fire');const flames=[0,1,2,3].map(i=>el('path',{fill:i%2?'#ffb703':'#e85d04'},FI));
+const LD=$('laddoos');
+[[-60,18],[0,12],[60,18],[-30,0],[30,0],[0,-14],[-90,30],[90,30]].forEach(([x,y],i)=>{
+  const g=el('g',{transform:`translate(${x} ${y})`},LD);el('circle',{r:22,fill:'#b0742a',stroke:'#7a4a14','stroke-width':2},g);
+  for(let k=0;k<9;k++)el('ellipse',{cx:(rnd()-.5)*30,cy:(rnd()-.5)*30,rx:2.2,ry:1.4,fill:'#fff6dc'},g)});
+
+// bell rings, notes, bunting
+const RG=$('ring');const rings=[0,1,2].map(()=>el('circle',{cx:-185,cy:-110,r:0},RG));
+const NT=$('notes');const notes=[];
+for(let i=0;i<10;i++){const tx=el('text',{'font-size':40+rnd()*20},NT);tx.textContent=['♪','♫','♩'][i%3];notes.push({tx,x:80+rnd()*560,d:rnd()*1.6,sp:90+rnd()*60})}
+const BU=$('bunting');const bLine=el('path',{fill:'none',stroke:'#5a3a22','stroke-width':3},BU);const flags=[];
+const fc=['#e63946','#ffb703','#2a9d8f','#f28c28','#8338ec','#06d6a0'];
+for(let i=0;i<16;i++)flags.push(el('path',{fill:fc[i%fc.length]},BU));
+
+// kites (uttarayan)
+const KT=$('kites');const kites=[];
+[['#e63946','#ffb703',170,260],['#2a9d8f','#fff',560,200],['#8338ec','#ffd166',470,360]].forEach(([a,b,x,y],i)=>{
+  const g=el('g',{opacity:0},KT);el('path',{d:'M0 -40 L30 0 L0 46 L-30 0Z',fill:a,stroke:'#3b2a1a','stroke-width':2},g);
+  el('path',{d:'M0 -40 L0 46 M-30 0 L30 0',stroke:b,'stroke-width':2},g);
+  const tail=el('path',{fill:'none',stroke:b,'stroke-width':3},g);const str=el('path',{fill:'none',stroke:'#fff','stroke-width':1,opacity:.6},g);
+  kites.push({g,tail,str,x,y,ph:i*2})});
+
+// diyas
+const DY=$('diyas');const dflames=[];
+[[90,1065],[200,1090],[520,1090],[630,1065]].forEach(([x,y])=>{const g=el('g',{transform:`translate(${x} ${y})`},DY);
+  el('circle',{cx:0,cy:-22,r:46,fill:'url(#glow)'},g);
+  el('path',{d:'M-28 0 Q0 26 28 0 L22 -6 L-22 -6Z',fill:'#b5541c',stroke:'#6e2e0c','stroke-width':2},g);
+  dflames.push(el('path',{fill:'#ffd166'},g))});
+
+// marigold petals
+const PT=$('petals'),P=[];
+for(let i=0;i<40;i++){const g=el('g',{},PT);const col=rnd()<.6?'#f9a01b':'#f26b1d';
+  for(let p=0;p<6;p++)el('ellipse',{cx:0,cy:-6,rx:5,ry:8,fill:col,transform:`rotate(${p*60})`},g);
+  el('circle',{r:3,fill:'#b34700'},g);
+  P.push({g,x:rnd()*720,s:.5+rnd()*.8,sp:70+rnd()*80,ph:rnd()*6.28,d:rnd()*3.5,r:rnd()*360})}
+
+// aipan border on greeting card
+const A=$('aipan');
+el('rect',{x:6,y:6,width:588,height:628,rx:14,fill:'none',stroke:'#a3161a','stroke-width':16},A);
+el('rect',{x:26,y:26,width:548,height:588,rx:8,fill:'none',stroke:'#a3161a','stroke-width':3,'stroke-dasharray':'2 9','stroke-linecap':'round'},A);
+const dots=el('g',{fill:'#fff'},A);
+for(let x=24;x<=576;x+=22){el('circle',{cx:x,cy:6,r:2.6},dots);el('circle',{cx:x,cy:634,r:2.6},dots)}
+for(let y=28;y<=612;y+=22){el('circle',{cx:6,cy:y,r:2.6},dots);el('circle',{cx:594,cy:y,r:2.6},dots)}
+const corners=[];
+[[52,52],[548,52],[52,588],[548,588]].forEach(([cx,cy])=>{const g=el('g',{},A);g.dataset.p=`translate(${cx} ${cy})`;
+  el('circle',{r:30,fill:'#a3161a'},g);
+  for(let p=0;p<8;p++)el('ellipse',{cx:0,cy:-17,rx:4.5,ry:9,fill:'#fff',transform:`rotate(${p*45})`},g);
+  el('circle',{r:6,fill:'#fff'},g);el('circle',{r:2.5,fill:'#a3161a'},g);corners.push(g)});
+// small sun at card top
+const cs=el('g',{transform:'translate(300 6)'},A);el('circle',{r:26,fill:'#f28c28',stroke:'#fff','stroke-width':3},cs);
+for(let p=0;p<12;p++)el('path',{d:'M-4 -30 L0 -42 L4 -30Z',fill:'#f28c28',transform:`rotate(${p*30})`},cs);
+
+// ---------- timeline ----------
+window.T=50.8;
+const SKY=[ // time, top, mid, bottom
+ [0,'#141b3d','#7a2e3b','#c8553d'],[7,'#3b6fb6','#f08a4b','#ffe29a'],[13,'#4a86c8','#9cc7e8','#fde8b0'],
+ [20,'#5d7fb0','#c9b6a6','#f3c98a'],[31,'#3f6fb0','#e9a86a','#ffd89a'],[38,'#2f5ea8','#f29e5c','#ffe0a0'],
+ [45,'#3a2a5c','#e0704a','#ffc86e'],[51,'#3a2a5c','#e0704a','#ffc86e']];
+function skyAt(t){let i=0;while(i<SKY.length-2&&t>SKY[i+1][0])i++;const a=SKY[i],b=SKY[i+1];const v=ease((t-a[0])/(b[0]-a[0]));
+  return [1,2,3].map(k=>mix(a[k],b[k],v))}
+
+window.setT=function(t){
+  const [c1,c2,c3]=skyAt(t);$('s1').setAttribute('stop-color',c1);$('s2').setAttribute('stop-color',c2);$('s3').setAttribute('stop-color',c3);
+  // sun rises 0-8, then sits high; sinks a little at the end
+  const sy=t<9?lerp(900,470,ease(t/8)):t<44?470:lerp(470,560,ease((t-44)/6));
+  $('sun').setAttribute('cy',sy);$('sun').setAttribute('r',lerp(190,230,ease(t/8)));
+  $('rays').setAttribute('transform',`translate(360 ${sy}) rotate(${t*4})`);
+  $('rays').setAttribute('opacity',Math.max(win(t,1.5,9.3,1.2),win(t,37.4,45.4,1))*.9);
+  // world: rise-in at start, slow breathing zoom, push-in for devbhoomi
+  const rise=ease(t/3);
+  const z=1+0.04*Math.sin(t*.12)+ (t>37.4&&t<45.4?0.08*ease((t-37.4)/7):0)+(t>=45.4?0.08:0);
+  $('world').setAttribute('transform',`translate(360 ${900+lerp(160,0,rise)}) scale(${z}) translate(-360 -900)`);
+
+  // titles
+  const TT=[['t0',.6,8.6],['t1',9.1,19.6],['t3',23.3,30.8],['t4',31.2,37.3],['t5',37.6,45.2]];
+  TT.forEach(([id,a,b])=>{const v=win(t,a,b,.6);const e=$(id);e.style.opacity=v;e.style.transform=`translateY(${(1-v)*-24}px) scale(${lerp(.94,1,v)})`});
+
+  // captions
+  CAP.forEach(([a,b],i)=>{const v=win(t,a,b,.25);capEls[i].style.opacity=v;capEls[i].style.transform=`translateY(${(1-v)*14}px)`});
+
+  // garland (9.1 - 23.2): drops in, items appear one by one during "घुघुते बणैंदन"
+  const gv=win(t,9.3,23.2,.7);$('garland').setAttribute('opacity',gv);
+  const drop=lerp(-260,0,ease((t-9.3)/1.4));
+  const f=garlandAt(t);const pts=[];for(let k=0;k<=40;k++){const [x,y]=f(k/40);pts.push(`${x},${y+drop}`)}
+  gPath.setAttribute('d','M'+pts.join(' L'));
+  GITEMS.forEach(o=>{const u=(o.i+1)/(o.n+1);const [x,y]=f(u);const app=ease((t-(10.2+o.i*.45))/.5);
+    const swing=Math.sin(t*2.2+o.i)*8;
+    o.g.setAttribute('transform',`translate(${x} ${y+drop+26})`);
+    o.it.setAttribute('transform',`rotate(${swing}) scale(${app})`)});
+
+  // crows (19.4 - 23.4): fly in to the garland, flap, then hop
+  CR.forEach(c=>{const tt=t-19.4-c.d;const vis=win(t,19.5,23.4,.4);
+    if(tt<0||vis<=0){c.g.setAttribute('opacity',0);return}
+    const p=ease(tt/1.8);const x=lerp(c.sx,c.tx,p),y=lerp(c.sy,c.ty,p)-Math.sin(p*Math.PI)*60+(p>=1?Math.abs(Math.sin(tt*5+c.ph))*-8:0);
+    const flap=p<1?Math.sin(tt*16+c.ph):.15*Math.sin(tt*3);
+    c.lw.setAttribute('transform',`scale(1 ${flap})`);c.rw.setAttribute('transform',`scale(1 ${-flap*.8})`);
+    c.g.setAttribute('opacity',vis);c.g.setAttribute('transform',`translate(${x} ${y}) scale(${c.s})`)});
+  const cv=win(t,20.0,23.1,.35);$('chant').style.opacity=cv;$('chant').style.transform=`scale(${lerp(.85,1,cv)})`;
+
+  // food (23.3 - 30.8)
+  const fv=win(t,23.2,30.9,.6);$('food').setAttribute('opacity',fv);
+  $('food').setAttribute('transform',`translate(0 ${(1-fv)*60})`);
+  steams.forEach((s,i)=>{const ph=((t*.6+i/3)%1);const x0=(i-1)*45,y0=-60-ph*170;
+    s.setAttribute('d',`M${x0} ${y0} q${18} -25 0 -50 q-18 -25 0 -50`);s.setAttribute('opacity',Math.sin(ph*Math.PI))});
+  flames.forEach((fl,i)=>{const h=40+Math.sin(t*14+i*2)*12+i*4;const x=(i-1.5)*26;
+    fl.setAttribute('d',`M${x-16} 0 Q${x-12} ${-h*.6} ${x} ${-h} Q${x+12} ${-h*.6} ${x+16} 0Z`)});
+  $('thali').setAttribute('transform',`translate(520 ${930+Math.sin(t*1.5)*3})`);
+
+  // temple (31.1 - 37.4)
+  const tv=win(t,31.0,37.5,.6);$('temple').setAttribute('opacity',tv);
+  const bt=t-31.2;const amp=bt>0&&bt<1.8?28*Math.exp(-bt*1.2):4;
+  $('bell').setAttribute('transform',`translate(-185 -200) rotate(${amp*Math.sin(bt*9)})`);
+  rings.forEach((r,i)=>{const p=((bt-i*.35)%1.05)/1.05;const ok=bt>i*.35&&bt<2.2;
+    r.setAttribute('r',ok?20+p*120:0);r.setAttribute('opacity',ok?(1-p)*.8:0)});
+  $('sanctum').setAttribute('opacity',ease((t-31.3)/.8)*(0.75+0.25*Math.sin(t*9)));
+  $('flag').setAttribute('d',`M0 -560 Q35 ${-560+Math.sin(t*6)*8} 70 -545 Q35 ${-530+Math.sin(t*6+1)*6} 0 -525Z`);
+  notes.forEach(n=>{const tt=t-32.9-n.d;if(tt<0||t>37.5){n.tx.setAttribute('opacity',0);return}
+    const y=880-tt*n.sp,x=n.x+Math.sin(tt*2+n.x)*24;n.tx.setAttribute('x',x);n.tx.setAttribute('y',y);n.tx.setAttribute('opacity',cl(1-tt/3.2)*tv)});
+  // bunting drops in on "खुशियां"
+  const bd=lerp(-200,0,ease((t-34.7)/.8));BU.setAttribute('opacity',ease((t-34.7)/.5));
+  const bp=u=>[lerp(-10,730,u),300+Math.sin(u*Math.PI)*90+bd+Math.sin(t*2)*4*Math.sin(u*Math.PI)];
+  {const a=[];for(let k=0;k<=30;k++){const [x,y]=bp(k/30);a.push(`${x},${y}`)}bLine.setAttribute('d','M'+a.join(' L'))}
+  flags.forEach((fl,i)=>{const u=(i+.5)/flags.length;const [x,y]=bp(u);const w=Math.sin(t*4+i)*5;
+    fl.setAttribute('d',`M${x-18} ${y} L${x+18} ${y} L${x+w} ${y+44}Z`)});
+
+  // kites: Uttarayan sky (34.7 - 45.3)
+  kites.forEach((k,i)=>{const v=win(t,34.9+i*.3,45.3,.8);k.g.setAttribute('opacity',v);
+    const x=k.x+Math.sin(t*.8+k.ph)*30,y=k.y+Math.cos(t*.7+k.ph)*20-(1-v)*80;
+    k.g.setAttribute('transform',`translate(${x} ${y}) rotate(${Math.sin(t*1.3+k.ph)*12})`);
+    k.tail.setAttribute('d',`M0 46 q${12*Math.sin(t*4)} 20 0 40 q${-12*Math.sin(t*4)} 20 0 40`);
+    k.str.setAttribute('d',`M0 46 Q-40 400 ${-60-i*20} 900`)});
+
+  // diyas: Garhwal puja + greeting
+  $('diyas').setAttribute('opacity',Math.max(win(t,23.4,37.4,.6),ease((t-45.3)/.6)));
+  dflames.forEach((d,i)=>{const h=22+Math.sin(t*12+i*1.7)*4;d.setAttribute('d',`M-7 -8 Q-6 ${-8-h*.6} 0 ${-8-h} Q6 ${-8-h*.6} 7 -8Z`)});
+
+  // greeting card (45.3 -)
+  const k=ease((t-45.3)/1.0);$('card').style.opacity=k;$('card').style.transform=`translateY(${lerp(110,0,k)}px) scale(${lerp(.9,1,k)})`;
+  corners.forEach((g,i)=>{const v=ease((t-45.8-i*.12)/.5);g.style.opacity=v;g.setAttribute('transform',g.dataset.p+` scale(${v}) rotate(${t*14})`)});
+  cs.setAttribute('transform',`translate(300 6) rotate(${t*10})`);
+
+  // petals: during the greeting and the chant
+  P.forEach(f=>{let tt=t-45.4-f.d;if(tt<0){tt=t-20.0-f.d;if(tt<0||t>24.2){f.g.style.opacity=0;return}}
+    const y=-40+((tt*f.sp)%1360),x=f.x+Math.sin(tt*1.3+f.ph)*30;
+    f.g.style.opacity=1;f.g.setAttribute('transform',`translate(${x} ${y}) rotate(${f.r+tt*70}) scale(${f.s})`)});
+};
+setT(0);
+</script></body></html>
