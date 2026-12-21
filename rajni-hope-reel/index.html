@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Rajni Hope — Mauli 3D Reel</title>
+<style>
+@font-face { font-family: 'Rozha'; src: url(node_modules/@fontsource/rozha-one/files/rozha-one-devanagari-400-normal.woff2) format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: 'Rozha'; src: url(node_modules/@fontsource/rozha-one/files/rozha-one-latin-400-normal.woff2) format('woff2'); unicode-range: U+0000-00FF; }
+@font-face { font-family: 'Mukta'; font-weight: 600; src: url(node_modules/@fontsource/mukta/files/mukta-devanagari-600-normal.woff2) format('woff2'); unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Mukta'; font-weight: 800; src: url(node_modules/@fontsource/mukta/files/mukta-devanagari-800-normal.woff2) format('woff2'); unicode-range: U+0900-097F, U+200C-200D, U+25CC; }
+@font-face { font-family: 'Mukta'; font-weight: 600; src: url(node_modules/@fontsource/mukta/files/mukta-latin-600-normal.woff2) format('woff2'); unicode-range: U+0000-00FF; }
+@font-face { font-family: 'Mukta'; font-weight: 800; src: url(node_modules/@fontsource/mukta/files/mukta-latin-800-normal.woff2) format('woff2'); unicode-range: U+0000-00FF; }
+@font-face { font-family: 'Cinzel'; font-weight: 700; src: url(node_modules/@fontsource/cinzel/files/cinzel-latin-700-normal.woff2) format('woff2'); }
+html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+canvas { display: block; }
+.layer { position: absolute; left: 0; right: 0; text-align: center; pointer-events: none; will-change: opacity, transform; }
+.gold {
+  background: linear-gradient(180deg, #fff6d0 0%, #ffd36b 38%, #e09a1c 62%, #fff0b0 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 0 rgba(90,40,0,.55)) drop-shadow(0 0 26px rgba(255,170,40,.55));
+}
+#kicker { top: 250px; font: 600 52px 'Mukta'; color: #fff; letter-spacing: 6px; text-shadow: 0 3px 18px rgba(0,0,0,.8); }
+#title  { top: 310px; font: 400 150px/1.15 'Rozha'; }
+#sub    { top: 510px; font: 600 46px 'Mukta'; color: #ffe9b8; letter-spacing: 3px; text-shadow: 0 3px 16px rgba(0,0,0,.85); }
+#words  { top: 330px; font: 800 120px/1.1 'Mukta'; color: #fff; text-shadow: 0 0 30px rgba(255,190,80,.9), 0 6px 24px rgba(0,0,0,.8); }
+#hope   { top: 400px; font: 700 250px/1 'Cinzel'; letter-spacing: 30px; }
+#hopeSub{ top: 690px; font: 800 70px/1.25 'Mukta'; color: #fff; text-shadow: 0 0 24px rgba(255,180,60,.8), 0 4px 18px rgba(0,0,0,.9); }
+#name   { top: 1180px; font: 400 128px/1.1 'Rozha'; }
+#nameSub{ top: 1330px; font: 600 48px 'Mukta'; color: #fff; letter-spacing: 4px; text-shadow: 0 3px 16px rgba(0,0,0,.9); }
+#endTitle { top: 640px; font: 700 128px/1 'Cinzel'; letter-spacing: 14px; }
+#endSub { top: 800px; font: 600 54px 'Mukta'; color: #fff; text-shadow: 0 3px 18px rgba(0,0,0,.9); }
+#endTag { top: 885px; font: 600 40px 'Mukta'; color: #ffdf9a; letter-spacing: 3px; text-shadow: 0 3px 18px rgba(0,0,0,.9); }
+#cap {
+  top: 1530px; padding: 0 70px; font: 800 60px/1.32 'Mukta'; color: #fff;
+  text-shadow: 0 0 2px #000, 0 4px 0 rgba(0,0,0,.65), 0 0 28px rgba(0,0,0,.85);
+}
+#cap .hl { color: #ffd36b; }
+#letterbox { position:absolute; inset:0; pointer-events:none;
+  background: linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 18%, rgba(0,0,0,0) 70%, rgba(0,0,0,.7) 100%); }
+#black { position:absolute; inset:0; background:#000; opacity:0; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="stage">
+  <div id="letterbox"></div>
+  <div class="layer" id="kicker"></div>
+  <div class="layer gold" id="title"></div>
+  <div class="layer" id="sub"></div>
+  <div class="layer" id="words"></div>
+  <div class="layer gold" id="hope">HOPE</div>
+  <div class="layer" id="hopeSub"></div>
+  <div class="layer gold" id="name"></div>
+  <div class="layer" id="nameSub"></div>
+  <div class="layer gold" id="endTitle">RAJNI HOPE</div>
+  <div class="layer" id="endSub">पहाड़ों से उठी एक उम्मीद</div>
+  <div class="layer" id="endTag">मौली गाँव · पौड़ी गढ़वाल</div>
+  <div class="layer" id="cap"></div>
+  <div id="black"></div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
