@@ -1,0 +1,4 @@
+frames/
+checks/
+*.wav
+node_modules/
